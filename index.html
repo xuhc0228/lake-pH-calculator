@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lake Carbonate-Equilibrium pH Model</title>
+<style>
+  body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; color: #1a1a1a; line-height: 1.55; }
+  h1 { font-size: 1.6em; margin-bottom: 0.2em; }
+  .sub { color: #555; margin-top: 0; }
+  .card { display: block; border: 1px solid #d0d7de; border-radius: 8px; padding: 14px 18px; margin: 12px 0; text-decoration: none; color: inherit; }
+  .card:hover { border-color: #0969da; background: #f6f8fa; }
+  .card b { color: #0969da; }
+  ul { padding-left: 20px; }
+</style>
+</head>
+<body>
+<h1>Lake Carbonate-Equilibrium pH Model</h1>
+<p class="sub">Validated against 73 independently measured samples from Lake Erie and Lake Superior · Aquatic Chemistry course project, Washington University in St. Louis, Fall 2026<br>Haocheng Xu and Will Frohling</p>
+
+<a class="card" href="model-y.html"><b>Model Y: lake validation →</b><br>Model X plus Ca/Mg ion pairs, silicate, ammonia and organic alkalinity, with validation charts.</a>
+<a class="card" href="model-x-en.html"><b>Model X: temperature and activity corrections →</b><br>van't Hoff temperature dependence and Davies activity coefficients.</a>
+<a class="card" href="m0-en.html"><b>M0: ideal equilibrium baseline →</b><br>Ideal carbonate–phosphate equilibrium.</a>
+
+<h2>Key results</h2>
+<ul>
+  <li>Model X overpredicted Lake Erie pH by about +0.5.</li>
+  <li>Principle-based corrections with no parameter fitting cut the bias by more than half (+0.50 → +0.23).</li>
+  <li>The remaining inconsistency traces to the TA or DIC measurements, not the model.</li>
+</ul>
+<p>Code and full write-up: see the repository README.</p>
+</body>
+</html>

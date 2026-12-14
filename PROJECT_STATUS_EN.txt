@@ -1,0 +1,66 @@
+EECE 5050 project plan and status
+Updated: 2026-12-04 (America/Chicago)
+
+RESEARCH QUESTION
+Can a classroom carbonate-equilibrium model reproduce measured pH in western Lake Superior and western Lake Erie?
+Does adding temperature, activity and other evidence-supported chemistry reduce the prediction error?
+The comparison target is independently measured pH (or DIC). A value calculated from the other two variables is never
+used to validate the variable that produced it.
+The project uses published experimental and open monitoring data only. It does not require our own sampling and does
+not attempt a complete whole-lake input budget. Researchers and agencies are not contacted for data.
+
+1. M0 CLASSROOM BASELINE - prototype complete
+Files: m0-en.html, model_en.js, test_model_en.js, README_M0_EN.txt.
+25 °C, 1 atm, gamma = 1; carbonate, orthophosphate and water acid–base equilibria.
+Three input pairs: TA + DIC, TA + pCO2, DIC + pCO2 (at most two independent constraints).
+pH curve, species concentrations, CSV and SVG export.
+Passed mass-balance, limiting-case, cross-mode and browser checks. Not experimentally validated.
+Constants are documented (USGS phreeqc.dat). They have not been compared with the course lecture tables.
+
+2. MODEL X GENERAL CORRECTIONS - prototype complete
+Files: model-x-en.html, model_x_en.js, test_model_x_en.js, README_EN.txt.
+Temperature 0–35 °C: 25 °C constants updated with a constant-enthalpy van't Hoff approximation.
+Activity: Davies or ideal solution, using an externally supplied ionic strength.
+Side-by-side comparison of M0, temperature only, activity only, and both corrections.
+Reports activity-scale pH and concentration-scale pHFree, activity coefficients and consistency warnings.
+Numerical tests passed. Against real lake data (see 4), Model X overpredicts western Lake Erie pH by about 0.5.
+
+3. MODEL Y MAJOR-ION CHEMISTRY - prototype complete (2026-11-30)
+Files: model-y.html, model_y.js, lake_validation_data.js, README_MODEL_Y.txt.
+Adds Ca/Mg carbonate, bicarbonate and sulfate ion pairs, silicate, ammonia and organic alkalinity (Oliver et al. 1983);
+ionic strength from major ions or specific conductance; calcite saturation. Nothing is fitted to lake data.
+Reproduces Model X exactly when the new mechanisms are off (216 test combinations).
+OPEN ITEM: the constants for the new reactions and the Oliver pKa expression were entered from memory and must be
+verified against phreeqc.dat and the original paper before results are reported.
+
+4. LAKE VALIDATION - first results complete
+73 samples with measured DIC, TA and pH:
+ - ECCC Great Lakes Surveillance, western Lake Erie, 19–20 Aug 2022 (14), major ions measured
+ - Eveleth et al. (2024), western Lake Erie, 2 Aug 2022 (24); June excluded (DIC calculated), October excluded (pH derived)
+ - ECCC Great Lakes Surveillance, western Lake Superior, Jun and Sep 2024 (32), major ions measured
+ - UMN (Sandborn, Minor & Austin 2025), Lake Superior, 2022–2023 (3)
+Result (measured DIC minus DIC predicted from pH + TA, umol/L; Model X chemistry -> Model Y):
+ECCC Erie -115 -> -59; Eveleth Erie -133 -> -67; ECCC Superior -76 -> -65; UMN Superior -25 -> -16.
+In pH terms the Lake Erie bias falls from about +0.5 to +0.23–0.28. Ion pairing matters in calcium-rich, high-pH
+Lake Erie and very little in Lake Superior, as the chemistry predicts.
+The remaining 5–8% offset is the same size across labs and lakes; in the ECCC Lake Superior data it cannot be explained
+by chemistry or pH error, so it is most likely a TA/DIC measurement bias. Full details: lake-data/DATA_AUDIT.md and
+Model_X_to_Y_Work_Summary.md.
+
+5. COMPARISON AND REPORTING - in progress
+Report mean bias and RMSE in both pH space and DIC space, residual patterns by lake and season, and input uncertainty.
+Keep each correction separately switchable and explain why it improves or does not improve the fit.
+Deliver the programs, reproducible input tables, validation figures and a methods description.
+More complex models are not assumed to be more accurate, and model residuals are not attributed to specific
+pollution sources.
+Measurement uncertainty is discussed together with the pH-disturbance analysis.
+
+6. PERTURBATION ANALYSIS - optional
+If acid/base/CO2 addition experiments on lake water are found, they can test predicted delta pH.
+Scenario scans without such data are conditional predictions, not validated disturbance responses.
+Items 1–5 are sufficient for the course project.
+
+NEXT STEPS
+1. Verify Model Y's new constants against phreeqc.dat and the Oliver (1983) paper; also check Model X's Kw enthalpy.
+2. Rerun the validation and freeze the figures and tables for the report.
+3. Write up the lake comparison, the measurement-uncertainty discussion and the pH-disturbance analysis.

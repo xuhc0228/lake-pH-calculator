@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Model Y | Lake Validation</title>
+<style>
+:root{color-scheme:light;--paper:#f3f5f0;--panel:#ffffff;--ink:#18362f;--muted:#5c6f68;--line:#dce4dc;--soft:#f2f6ef;--accent:#146c53;--accent-ink:#ffffff;--input:#ffffff;--input-line:#bccbc1;--err-bg:#fff0e8;--err-ink:#8a3419;
+ --surface-1:#fcfcfb;--grid:#e6ebe5;--axis:#9aa8a1;--band:#e9efe7;--ident:#6f7f78;
+ --series-y:#2a78d6;--series-x:#eb6834;--step-0:#86b6ef;--step-1:#5598e7;--step-2:#2a78d6;--step-3:#184f95}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--paper:#151716;--panel:#1d201e;--ink:#e8ece9;--muted:#a9b3ae;--line:#323834;--soft:#232825;--accent:#3fa985;--accent-ink:#0d1a15;--input:#151816;--input-line:#46504a;--err-bg:#3a201a;--err-ink:#f3b49b;
+ --surface-1:#1a1a19;--grid:#2c302d;--axis:#6c7671;--band:#262b28;--ident:#8f9a95;
+ --series-y:#3987e5;--series-x:#d95926;--step-0:#86b6ef;--step-1:#5598e7;--step-2:#3987e5;--step-3:#1c5cab}}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#151716;--panel:#1d201e;--ink:#e8ece9;--muted:#a9b3ae;--line:#323834;--soft:#232825;--accent:#3fa985;--accent-ink:#0d1a15;--input:#151816;--input-line:#46504a;--err-bg:#3a201a;--err-ink:#f3b49b;
+ --surface-1:#1a1a19;--grid:#2c302d;--axis:#6c7671;--band:#262b28;--ident:#8f9a95;
+ --series-y:#3987e5;--series-x:#d95926;--step-0:#86b6ef;--step-1:#5598e7;--step-2:#3987e5;--step-3:#1c5cab}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1240px;margin:auto;padding:32px 24px 56px}
+.eyebrow{font-size:12px;letter-spacing:2px;color:var(--accent);font-weight:700}
+h1{font-size:30px;line-height:1.25;margin:8px 0 6px}h2{font-size:19px;margin:0 0 6px}h3{font-size:15px;margin:0 0 4px}
+p{margin:6px 0}.muted,small{color:var(--muted)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 22px}.tag{font-size:12px;background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:3px 11px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;min-width:0}
+.stack{display:grid;gap:18px}
+.controls{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:14px 0 16px}
+.seg{display:inline-flex;border:1px solid var(--input-line);border-radius:9px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--ink);padding:7px 13px;font:inherit;font-size:13px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:650}
+label.check{display:inline-flex;gap:6px;align-items:center;font-size:13px;cursor:pointer}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.key{display:inline-flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.dot.y{background:var(--series-y)}.dot.x{border:2px solid var(--series-x);background:transparent}
+.swatch{width:12px;height:12px;border-radius:3px;display:inline-block}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.tile{background:var(--soft);border-radius:12px;padding:12px 14px}
+.tile .name{font-size:12px;color:var(--muted);line-height:1.35}
+.tile .vals{font-size:22px;font-weight:650;font-variant-numeric:tabular-nums;line-height:1.3;margin-top:4px}
+.tile .vals span{font-size:13px;font-weight:500;color:var(--muted)}
+.tile .sub{font-size:12px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.chart{background:var(--surface-1);border:1px solid var(--line);border-radius:12px;padding:12px 12px 6px}
+.chart .cap{font-size:12px;color:var(--muted);margin-bottom:4px}
+svg{width:100%;height:auto;display:block;overflow:visible}
+svg text{fill:var(--muted);font-size:11px;font-family:inherit}
+.tip{position:fixed;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:12px;line-height:1.45;box-shadow:0 6px 20px rgba(0,0,0,.18);max-width:300px;z-index:10}
+.tip b{font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{text-align:left;border-bottom:1px solid var(--line);padding:7px 6px;vertical-align:top}
+th{font-weight:650}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.table-scroll{overflow-x:auto}
+.note{background:var(--soft);border-left:3px solid var(--accent);padding:11px 14px;font-size:13px;margin:12px 0;border-radius:0 8px 8px 0}
+.note.warn{border-left-color:var(--series-x)}
+.layout{display:grid;grid-template-columns:380px minmax(0,1fr);gap:20px;align-items:start}
+form label{display:block;font-size:13px;font-weight:650;margin:12px 0 5px}
+input,select{width:100%;border:1px solid var(--input-line);border-radius:8px;padding:8px 9px;background:var(--input);color:var(--ink);font:inherit;font-size:14px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+fieldset{border:1px solid var(--line);border-radius:10px;padding:4px 12px 12px;margin:14px 0 0}
+legend{font-size:12px;font-weight:700;color:var(--muted);padding:0 4px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+button.primary{border:0;border-radius:9px;background:var(--accent);color:var(--accent-ink);padding:9px 16px;font:inherit;font-weight:650;cursor:pointer}
+button.secondary{border:1px solid var(--input-line);border-radius:9px;background:transparent;color:var(--ink);padding:8px 13px;font:inherit;font-size:13px;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.stat{background:var(--soft);border-radius:12px;padding:12px}.stat .label{font-size:12px;color:var(--muted)}
+.stat .value{font-size:24px;font-weight:650;font-variant-numeric:tabular-nums}
+.stat:first-child .value{color:var(--accent);font-size:30px}
+#calcError{background:var(--err-bg);color:var(--err-ink);padding:10px 14px;border-radius:10px;margin-bottom:12px}
+#status{font-size:12px;color:var(--muted)}
+[hidden]{display:none!important}
+footer{font-size:12px;color:var(--muted);margin-top:24px}
+a{color:var(--accent)}
+details summary{cursor:pointer;font-weight:650}
+@media(max-width:980px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{grid-template-columns:1fr}}
+@media(max-width:640px){main{padding:20px 16px 40px}.grid2,.tiles,.stats{grid-template-columns:1fr}h1{font-size:25px}.panel{padding:16px}.row3{grid-template-columns:1fr 1fr}}
+</style></head>
+<body><main>
+<div class="eyebrow">AQUATIC CHEMISTRY · MODEL Y / 0.1</div>
+<h1>Model Y · Major-ion chemistry and lake validation</h1>
+<p class="muted">Model Y keeps Model X's carbonate, phosphate, temperature and activity treatment, and adds Ca/Mg ion pairs, silicate, ammonia and organic alkalinity. Every added term comes from published thermodynamics; nothing is fitted to the lake data shown here. <a href="m0-en.html">M0</a> · <a href="model-x-en.html">Model X</a></p>
+<div class="tags"><span class="tag">0–35 °C · 1 atm</span><span class="tag">Davies activities</span><span class="tag">Ion pairs: CaCO₃°, MgCO₃°, CaHCO₃⁺, MgHCO₃⁺, CaSO₄°, MgSO₄°</span><span class="tag">Constants recalled from PHREEQC — not yet verified</span></div>
+
+<div class="stack">
+<section class="panel" id="validation">
+ <h2>How well Model Y matches real lake water</h2>
+ <p class="muted">73 lake samples in which DIC, total alkalinity and pH were each <em>measured</em>. The model uses two of them to predict the third, and the prediction is compared with the measurement.</p>
+ <div class="controls">
+  <div class="seg" role="group" aria-label="Validation view">
+   <button type="button" data-view="dic" aria-pressed="true">DIC from pH + TA</button>
+   <button type="button" data-view="ph" aria-pressed="false">pH from DIC + TA</button>
+  </div>
+  <label class="check"><input type="checkbox" id="showX" checked style="width:auto"> Show Model X</label>
+  <div class="legend"><span class="key"><i class="dot y"></i>Model Y</span><span class="key"><i class="dot x"></i>Model X chemistry</span><span class="key"><i class="swatch" style="background:var(--band)"></i><span id="bandLabel">±2% of measured</span></span></div>
+  <span id="status" aria-live="polite">Computing…</span>
+ </div>
+ <p class="muted" id="viewHelp" style="font-size:13px"></p>
+ <div class="tiles" id="tiles"></div>
+ <div class="grid2" id="panels"></div>
+
+ <h3 style="margin-top:22px">Mean bias after each added mechanism</h3>
+ <p class="muted" style="font-size:13px" id="barHelp"></p>
+ <div class="legend" id="stepLegend" style="margin:6px 0 4px"></div>
+ <div class="chart"><svg id="bars" role="img" aria-label="Mean bias by dataset after each mechanism"></svg></div>
+
+ <details style="margin-top:16px"><summary>Table view</summary><div class="table-scroll" style="margin-top:8px"><table id="statTable"></table></div></details>
+
+ <div class="note"><b>What Model Y explains.</b> In western Lake Erie (Ca ≈ 0.7 mM, pH 8.5–9.4), Ca/Mg carbonate ion pairs are the largest correction and roughly halve the bias. In Lake Superior (Ca ≈ 0.35 mM, pH ≈ 8) the same chemistry barely changes anything. That is the pattern the chemistry predicts, obtained without fitting.</div>
+ <div class="note warn"><b>What remains is probably measurement, not chemistry.</b> In the ECCC Lake Superior data, measured DIC is below TA in every sample. At pH ≈ 8 no carbonate chemistry allows that, and no realistic pH error can fix it. The leftover gap of about 60–80 µmol/L (5–8%) is the same size in both lakes and both labs, which points to a TA/DIC calibration offset. The one fully consistent Lake Superior sample (UMN, near Duluth) agrees with Model Y to within a few µmol/L.</div>
+ <details><summary>Data sources and flags</summary><div id="sources" style="font-size:13px;margin-top:8px"></div></details>
+</section>
+
+<section class="panel">
+ <h2>Calculator</h2>
+ <p class="muted" style="font-size:13px">Presets fill in the mean of a validation dataset. Major ions are entered in mg/L, minor solutes in µmol/L.</p>
+ <div class="layout" style="margin-top:12px">
+  <form id="form" novalidate>
+   <div class="actions" style="margin-top:0"><button type="button" class="secondary" data-preset="eccc-erie">Preset: western Erie</button><button type="button" class="secondary" data-preset="eccc-superior">Preset: western Superior</button></div>
+   <label for="mode">Input configuration</label>
+   <select id="mode"><option value="dic-ta">DIC + TA → pH</option><option value="gas-ta">Air CO₂ + TA → pH (gas equilibrium)</option><option value="dic-gas">DIC + air CO₂ → required TA</option></select>
+   <div class="row"><div id="taGroup"><label for="ta">TA (µeq/L)</label><input id="ta" type="number" step="any" value="1730"></div><div id="dicGroup"><label for="dic">DIC (µmol/L)</label><input id="dic" type="number" step="any" value="1550"></div></div>
+   <div id="gasGroup"><label for="pco2">Air pCO₂ (µatm)</label><input id="pco2" type="number" step="any" value="420"></div>
+   <div class="row"><div><label for="temp">Temperature (°C)</label><input id="temp" type="number" step="any" value="25"></div><div><label for="activity">Activity model</label><select id="activity"><option value="davies">Davies</option><option value="ideal">Ideal (γ = 1)</option></select></div></div>
+   <fieldset><legend>Major ions (mg/L)</legend>
+    <div class="row3"><div><label for="ca">Ca</label><input id="ca" type="number" step="any" value="28"></div><div><label for="mg">Mg</label><input id="mg" type="number" step="any" value="9"></div><div><label for="so4">SO₄</label><input id="so4" type="number" step="any" value="19"></div></div>
+    <div class="row3"><div><label for="na">Na</label><input id="na" type="number" step="any" value="9"></div><div><label for="k">K</label><input id="k" type="number" step="any" value="1.4"></div><div><label for="cl">Cl</label><input id="cl" type="number" step="any" value="15"></div></div>
+   </fieldset>
+   <fieldset><legend>Minor solutes</legend>
+    <div class="row"><div><label for="si">Si (µmol/L)</label><input id="si" type="number" step="any" value="30"></div><div><label for="nh4">NH₄ total (µmol/L)</label><input id="nh4" type="number" step="any" value="1"></div></div>
+    <div class="row"><div><label for="p">Orthophosphate (µmol/L)</label><input id="p" type="number" step="any" value="0.2"></div><div><label for="doc">DOC (mg C/L)</label><input id="doc" type="number" step="any" value="3"></div></div>
+   </fieldset>
+   <fieldset><legend>Ionic strength</legend>
+    <select id="imode" aria-label="Ionic strength source"><option value="ions">From the major ions above</option><option value="conductance">From specific conductance</option><option value="manual">Entered directly</option></select>
+    <div id="scGroup" hidden><label for="sc">Specific conductance at 25 °C (µS/cm)</label><input id="sc" type="number" step="any" value="250"></div>
+    <div id="iGroup" hidden><label for="ival">Ionic strength (mmol/L)</label><input id="ival" type="number" step="any" value="4"></div>
+   </fieldset>
+   <fieldset><legend>Mechanisms</legend>
+    <label class="check"><input type="checkbox" id="m-ionPairs" checked style="width:auto"> Ca/Mg ion pairs</label>
+    <label class="check"><input type="checkbox" id="m-silicate" checked style="width:auto"> Silicate</label>
+    <label class="check"><input type="checkbox" id="m-ammonia" checked style="width:auto"> Ammonia</label>
+    <label class="check"><input type="checkbox" id="m-organic" checked style="width:auto"> Organic alkalinity</label>
+   </fieldset>
+   <div class="actions"><button type="submit" class="primary">Calculate</button></div>
+  </form>
+  <div>
+   <div id="calcError" role="alert" hidden></div>
+   <div id="calcOut">
+    <div class="stats"><div class="stat"><div class="label">pH (activity scale)</div><div class="value" id="oPH">—</div></div><div class="stat"><div class="label" id="o2L">DIC · µmol/L</div><div class="value" id="o2">—</div></div><div class="stat"><div class="label">pCO₂ · µatm</div><div class="value" id="o3">—</div></div><div class="stat"><div class="label">Calcite Ω</div><div class="value" id="o4">—</div></div></div>
+    <p class="muted" style="font-size:12px" id="oInfo"></p>
+    <div class="note warn" id="oWarn" hidden></div>
+    <h3 style="margin-top:14px">Effect of each mechanism</h3>
+    <div class="table-scroll"><table id="cmp"></table></div>
+    <div class="row" style="margin-top:14px">
+     <div><h3>Alkalinity contributions</h3><table id="alk"></table></div>
+     <div><h3>Carbonate species</h3><table id="spc"></table></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<details class="panel"><summary>Equations, constants and limitations</summary>
+ <p>Mass balances: C<sub>T</sub> = [CO₂*] + [HCO₃⁻] + [CO₃²⁻] + [CaCO₃°] + [MgCO₃°] + [CaHCO₃⁺] + [MgHCO₃⁺]; Ca<sub>T</sub>, Mg<sub>T</sub> and SO₄<sub>T</sub> include their free ions and pairs; free ions are solved by fixed-point iteration.</p>
+ <p>Alkalinity: TA = [HCO₃⁻] + 2[CO₃²⁻] + 2([CaCO₃°] + [MgCO₃°]) + [CaHCO₃⁺] + [MgHCO₃⁺] + [HPO₄²⁻] + 2[PO₄³⁻] − [H₃PO₄] + [H₃SiO₄⁻] + [NH₃] + A<sub>org</sub> + [OH⁻] − [H⁺].</p>
+ <p>Organic alkalinity follows Oliver et al. (1983): 10.5 µeq of acidic sites per mg C, pKa = 0.96 + 0.90 pH − 0.039 pH², counted between the sample pH and the pH 4.5 titration endpoint.</p>
+ <p>Ion-pair, silicate, ammonia and calcite constants are PHREEQC <code>phreeqc.dat</code> values recalled for this prototype (log K at 25 °C with van't Hoff ΔH). <b>They must be checked against the database file before results are reported.</b> Carbonate, phosphate, water and CO₂ solubility constants are unchanged from Model X 0.2.0.</p>
+ <p>Ionic strength: from major ions (½ Σ c z², HCO₃⁻ approximated by TA, pairing neglected), from specific conductance (I = 1.6 × 10⁻⁵ × SC), or entered directly. Calcite saturation is reported but precipitation is not simulated. Neutral species and pairs have γ = 1. Pressure, kinetics, biological change and gas-exchange rates are outside the model.</p>
+</details>
+</div>
+<footer>EECE 5050 · Model Y 0.1.0 prototype · runs locally from model_y.js and lake_validation_data.js. Decimal places reflect numerical precision, not accuracy.</footer>
+</main>
+<div class="tip" id="tip" hidden></div>
+<script src="model_y.js"></script>
+<script src="lake_validation_data.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const DATA=window.LAKE_DATA, Y=window.ModelY;
+const STEPS=Y.STEPS;
+let VIEW='dic', SHOW_X=true, RESULTS=null;
+const fmt=(x,d=2)=>Number.isFinite(x)?x.toFixed(d):'—';
+const sgn=(x,d=2)=>Number.isFinite(x)?(x>=0?'+':'−')+Math.abs(x).toFixed(d):'—';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function sampleInput(s){
+ const base={temperatureC:s.temperatureC,activityModel:'davies',ionicStrengthMode:s.ionicStrengthMode,
+  ionicStrength:s.ionicStrength,specificConductance:s.specificConductance,
+  Ca:s.Ca||0,Mg:s.Mg||0,SO4:s.SO4||0,Na:s.Na||0,K:s.K||0,Cl:s.Cl||0,Si:s.Si||0,NH4:s.NH4||0,totalP:s.totalP||0,DOC:s.DOC||0,TA:s.TA};
+ return base;
+}
+function computeAll(){
+ const out={};
+ for(const ds of DATA.datasets){
+  out[ds.id]=ds.samples.map(s=>{
+   const base=sampleInput(s);
+   const steps=STEPS.map(([,mechanisms])=>{
+    const inp={...base,mechanisms};
+    let pH=NaN,dic=NaN;
+    try{pH=Y.solve({...inp,mode:'dic-ta',DIC:s.DIC}).pH;}catch(e){}
+    try{dic=Y.dicFromPHTA({...inp,pH:s.pH});}catch(e){}
+    return {pH,dic};
+   });
+   return {s,steps};
+  });
+ }
+ return out;
+}
+function metric(r,step,view){return view==='ph'?r.steps[step].pH-r.s.pH:(r.s.DIC-r.steps[step].dic)*1e6;}
+function stats(rows,step,view){const v=rows.map(r=>metric(r,step,view)).filter(Number.isFinite);const n=v.length;const mean=v.reduce((a,b)=>a+b,0)/n;return {n,mean,rmse:Math.sqrt(v.reduce((a,b)=>a+b*b,0)/n)};}
+const UNIT={ph:'pH',dic:'µmol/L'};
+const LAST=STEPS.length-1;
+
+function renderTiles(){
+ $('tiles').innerHTML=DATA.datasets.map(ds=>{
+  const rows=RESULTS[ds.id],x=stats(rows,0,VIEW),y=stats(rows,LAST,VIEW);
+  const d=VIEW==='ph'?2:0;
+  return `<div class="tile"><div class="name">${esc(ds.name)} · ${esc(ds.period)} · n=${rows.length}</div>
+  <div class="vals">${sgn(y.mean,d)} <span>${UNIT[VIEW]} bias (Model Y)</span></div>
+  <div class="sub">Model X chemistry ${sgn(x.mean,d)} · RMSE ${fmt(x.rmse,d)} → ${fmt(y.rmse,d)}</div></div>`;}).join('');
+}
+
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function ticks(lo,hi,n){const step=Math.pow(10,Math.floor(Math.log10((hi-lo)/n)));const m=[1,2,2.5,5,10].find(m=>(hi-lo)/(step*m)<=n)*step;const out=[];for(let v=Math.ceil(lo/m)*m;v<=hi+1e-9;v+=m)out.push(+v.toFixed(10));return out;}
+function nice(lo,hi,pad){const r=hi-lo||1;return [lo-r*pad,hi+r*pad];}
+
+function renderPanels(){
+ const host=$('panels');host.innerHTML='';
+ const W=420,H=300,m={l:52,r:12,t:10,b:42};
+ for(const ds of DATA.datasets){
+  const rows=RESULTS[ds.id];
+  const box=document.createElement('div');box.className='chart';
+  const est=new Set(ds.samples.flatMap(s=>s.estimated||[]));
+  box.innerHTML=`<h3>${esc(ds.name)}</h3><div class="cap">${esc(ds.period)} · ${rows.length} samples${est.size?` · some inputs estimated (see tooltip)`:''}</div>`;
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':`${ds.name}: predicted versus measured`});box.appendChild(svg);host.appendChild(box);
+  const meas=r=>VIEW==='ph'?r.s.pH:r.s.DIC*1e6;
+  const pred=(r,st)=>VIEW==='ph'?r.steps[st].pH:r.steps[st].dic*1e6;
+  const vals=rows.flatMap(r=>[meas(r),pred(r,LAST),...(SHOW_X?[pred(r,0)]:[])]).filter(Number.isFinite);
+  let [lo,hi]=nice(Math.min(...vals),Math.max(...vals),.08);
+  const X=v=>m.l+(v-lo)/(hi-lo)*(W-m.l-m.r), Yp=v=>H-m.b-(v-lo)/(hi-lo)*(H-m.t-m.b);
+  const g=el('g',{},svg);
+  // tolerance band around the 1:1 line
+  const band=VIEW==='ph'?(v=>.1):(v=>.02*v);
+  const pts=[];const N=40;for(let i=0;i<=N;i++){const v=lo+(hi-lo)*i/N;pts.push([v,v+band(v)]);}
+  for(let i=N;i>=0;i--){const v=lo+(hi-lo)*i/N;pts.push([v,v-band(v)]);}
+  el('clipPath',{id:'clip-'+ds.id},svg).appendChild(el('rect',{x:m.l,y:m.t,width:W-m.l-m.r,height:H-m.t-m.b}));
+  el('path',{d:'M'+pts.map(([a,b])=>`${X(a).toFixed(1)},${Yp(b).toFixed(1)}`).join('L')+'Z',fill:'var(--band)','clip-path':`url(#clip-${ds.id})`},g);
+  const tk=ticks(lo,hi,5);
+  for(const t of tk){
+   el('line',{x1:m.l,x2:W-m.r,y1:Yp(t),y2:Yp(t),stroke:'var(--grid)','stroke-width':1},g);
+   el('text',{x:m.l-6,y:Yp(t)+4,'text-anchor':'end'},g).textContent=VIEW==='ph'?t.toFixed(1):t.toFixed(0);
+   el('text',{x:X(t),y:H-m.b+16,'text-anchor':'middle'},g).textContent=VIEW==='ph'?t.toFixed(1):t.toFixed(0);
+  }
+  el('line',{x1:X(lo),y1:Yp(lo),x2:X(hi),y2:Yp(hi),stroke:'var(--ident)','stroke-width':1.2,'stroke-dasharray':'4 4','clip-path':`url(#clip-${ds.id})`},g);
+  el('line',{x1:m.l,x2:W-m.r,y1:H-m.b,y2:H-m.b,stroke:'var(--axis)'},g);
+  el('text',{x:(m.l+W-m.r)/2,y:H-6,'text-anchor':'middle'},g).textContent=VIEW==='ph'?'Measured pH':'Measured DIC (µmol/L)';
+  const yl=el('text',{x:14,y:(m.t+H-m.b)/2,'text-anchor':'middle',transform:`rotate(-90 14 ${(m.t+H-m.b)/2})`},g);yl.textContent=VIEW==='ph'?'Predicted pH (from DIC + TA)':'Predicted DIC (from pH + TA)';
+  for(const r of rows){
+   const mx=meas(r);
+   if(SHOW_X&&Number.isFinite(pred(r,0)))el('circle',{cx:X(mx),cy:Yp(pred(r,0)),r:4.5,fill:'none',stroke:'var(--series-x)','stroke-width':2},g);
+   if(Number.isFinite(pred(r,LAST)))el('circle',{cx:X(mx),cy:Yp(pred(r,LAST)),r:4.5,fill:'var(--series-y)',stroke:'var(--surface-1)','stroke-width':2},g);
+   const hit=el('circle',{cx:X(mx),cy:Yp(pred(r,LAST)),r:11,fill:'transparent',tabindex:0},g);
+   hit.addEventListener('mouseenter',e=>showTip(e,ds,r));hit.addEventListener('mousemove',moveTip);hit.addEventListener('mouseleave',hideTip);
+   hit.addEventListener('focus',e=>showTip(e,ds,r));hit.addEventListener('blur',hideTip);
+  }
+ }
+}
+function showTip(e,ds,r){
+ const s=r.s,d=VIEW==='ph'?3:0,u=VIEW==='ph'?'':' µmol/L';
+ const meas=VIEW==='ph'?s.pH:s.DIC*1e6,pv=st=>VIEW==='ph'?r.steps[st].pH:r.steps[st].dic*1e6;
+ $('tip').innerHTML=`<div><b>${esc(ds.name)}</b></div><div>${esc(s.id)}</div>
+ <div>Measured: <b>${fmt(meas,d)}</b>${u}</div><div>Model Y: <b>${fmt(pv(LAST),d)}</b>${u} (${sgn(VIEW==='ph'?pv(LAST)-meas:meas-pv(LAST),d)})</div>
+ <div>Model X chemistry: <b>${fmt(pv(0),d)}</b>${u}</div>
+ <div style="color:var(--muted)">TA ${fmt(s.TA*1e6,0)} µeq/L · DIC ${fmt(s.DIC*1e6,0)} µmol/L · pH ${fmt(s.pH,2)} · ${fmt(s.temperatureC,1)} °C</div>
+ ${(s.estimated||[]).length?`<div style="color:var(--muted)">Estimated: ${esc(s.estimated.join('; '))}</div>`:''}`;
+ $('tip').hidden=false;moveTip(e);
+}
+function moveTip(e){const t=$('tip'),r=e.target.getBoundingClientRect?e.target.getBoundingClientRect():{left:0,top:0};const x=(e.clientX??r.left)+14,y=(e.clientY??r.top)+14;t.style.left=Math.min(x,innerWidth-t.offsetWidth-8)+'px';t.style.top=Math.min(y,innerHeight-t.offsetHeight-8)+'px';}
+function hideTip(){$('tip').hidden=true;}
+
+function renderBars(){
+ const svg=$('bars');svg.innerHTML='';
+ const W=1000,rowH=17,gap=3,groupGap=18,head=22,m={l:170,r:70,t:4,b:34};
+ const groups=DATA.datasets.map(ds=>({ds,vals:STEPS.map((_,i)=>stats(RESULTS[ds.id],i,VIEW).mean)}));
+ const H=m.t+m.b+groups.length*(head+STEPS.length*(rowH+gap))+(groups.length-1)*groupGap;
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const all=groups.flatMap(g=>g.vals).filter(Number.isFinite);
+ const lo=Math.min(0,...all),hi=Math.max(0,...all);const [a,b]=[lo-(hi-lo)*.04,hi+(hi-lo)*.04];
+ const X=v=>m.l+(v-a)/(b-a)*(W-m.l-m.r);
+ for(const t of ticks(a,b,6)){el('line',{x1:X(t),x2:X(t),y1:m.t,y2:H-m.b,stroke:'var(--grid)'},svg);el('text',{x:X(t),y:H-m.b+16,'text-anchor':'middle'},svg).textContent=VIEW==='ph'?t.toFixed(2):t.toFixed(0);}
+ el('text',{x:(m.l+W-m.r)/2,y:H-2,'text-anchor':'middle'},svg).textContent=VIEW==='ph'?'Mean pH bias (predicted − measured)':'Mean DIC gap, measured − predicted (µmol/L)';
+ let y=m.t;
+ groups.forEach(({ds,vals})=>{
+  el('text',{x:0,y:y+14,style:'font-weight:650;fill:var(--ink);font-size:13px'},svg).textContent=`${ds.name} · ${ds.period}`;
+  y+=head;
+  vals.forEach((v,i)=>{
+   const x0=X(0),x1=X(v),w=Math.abs(x1-x0);
+   const r=el('rect',{x:Math.min(x0,x1),y,width:Math.max(w,1),height:rowH,rx:4,fill:`var(--step-${i})`},svg);
+   el('title',{},r).textContent=`${STEPS[i][0]}: ${sgn(v,VIEW==='ph'?3:0)} ${UNIT[VIEW]}`;
+   if(i===0||i===LAST){const lx=v<0?Math.min(x0,x1)-6:Math.max(x0,x1)+6;el('text',{x:lx,y:y+rowH-4,'text-anchor':v<0?'end':'start',style:'fill:var(--ink)'},svg).textContent=sgn(v,VIEW==='ph'?2:0);}
+   if(i===0)el('text',{x:m.l-8,y:y+rowH-4,'text-anchor':'end'},svg).textContent='Model X chemistry';
+   if(i===LAST)el('text',{x:m.l-8,y:y+rowH-4,'text-anchor':'end'},svg).textContent='Model Y';
+   y+=rowH+gap;
+  });
+  y+=groupGap;
+ });
+ el('line',{x1:X(0),x2:X(0),y1:m.t,y2:H-m.b,stroke:'var(--axis)','stroke-width':1.2},svg);
+}
+
+function renderTable(){
+ const d=v=>VIEW==='ph'?3:0;
+ let h=`<thead><tr><th>Dataset</th><th class="n">n</th>${STEPS.map(([l])=>`<th class="n">${esc(l)}<br><small>bias · RMSE</small></th>`).join('')}</tr></thead><tbody>`;
+ for(const ds of DATA.datasets){h+=`<tr><td>${esc(ds.name)}<br><small>${esc(ds.period)}</small></td><td class="n">${RESULTS[ds.id].length}</td>`;
+  STEPS.forEach((_,i)=>{const s=stats(RESULTS[ds.id],i,VIEW);h+=`<td class="n">${sgn(s.mean,d())} · ${fmt(s.rmse,d())}</td>`;});h+='</tr>';}
+ $('statTable').innerHTML=h+`</tbody><caption style="caption-side:bottom;text-align:left;font-size:12px;color:var(--muted);padding-top:6px">Units: ${UNIT[VIEW]}. ${VIEW==='ph'?'Bias = predicted − measured pH.':'Bias = measured DIC − DIC predicted from pH + TA.'}</caption>`;
+}
+
+function renderValidation(){
+ $('viewHelp').textContent=VIEW==='dic'
+  ?'Recommended view. The model takes measured pH and TA and predicts DIC. Errors stay proportional here, so this is the fair test of the chemistry.'
+  :'The model takes measured DIC and TA and predicts pH. Where DIC ≈ TA (both lakes), small TA or DIC errors are strongly amplified in pH, so expect large spread.';
+ $('bandLabel').textContent=VIEW==='ph'?'±0.1 pH of measured':'±2% of measured';
+ $('barHelp').textContent='Bars from light to dark add one mechanism at a time. Zero means no systematic error.';
+ $('stepLegend').innerHTML=STEPS.map(([l],i)=>`<span class="key"><i class="swatch" style="background:var(--step-${i})"></i>${esc(l)}</span>`).join('');
+ renderTiles();renderPanels();renderBars();renderTable();
+}
+
+function renderSources(){
+ $('sources').innerHTML=DATA.datasets.map(ds=>{const est=[...new Set(ds.samples.flatMap(s=>s.estimated||[]))];
+  return `<p><b>${esc(ds.name)}</b> (${esc(ds.period)}, n=${ds.samples.length}). ${esc(ds.source)}. <span class="muted">${esc(ds.methods)}.</span>${est.length?`<br><span class="muted">Flags: ${esc(est.join('; '))}.</span>`:''}</p>`;}).join('');
+}
+
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{VIEW=b.dataset.view;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));if(RESULTS)renderValidation();}));
+$('showX').addEventListener('change',e=>{SHOW_X=e.target.checked;if(RESULTS)renderPanels();});
+
+/* ---------------- Calculator ---------------- */
+const MW={Ca:40.078,Mg:24.305,SO4:96.06,Na:22.99,K:39.098,Cl:35.45};
+function num(id){const v=$(id).value.trim();if(v==='')throw new Error('Complete all enabled input fields.');const x=Number(v);if(!Number.isFinite(x))throw new Error('Enter finite numbers only.');return x;}
+function setMode(){const m=$('mode').value;$('taGroup').hidden=m==='dic-gas';$('dicGroup').hidden=m==='gas-ta';$('gasGroup').hidden=m==='dic-ta';
+ const im=$('imode').value;$('scGroup').hidden=im!=='conductance';$('iGroup').hidden=im!=='manual';}
+function readCalc(){
+ const mode=$('mode').value,inp={mode,temperatureC:num('temp'),activityModel:$('activity').value,ionicStrengthMode:$('imode').value,
+  mechanisms:{ionPairs:$('m-ionPairs').checked,silicate:$('m-silicate').checked,ammonia:$('m-ammonia').checked,organic:$('m-organic').checked},
+  Si:num('si')*1e-6,NH4:num('nh4')*1e-6,totalP:num('p')*1e-6,DOC:num('doc')};
+ for(const [id,k] of [['ca','Ca'],['mg','Mg'],['so4','SO4'],['na','Na'],['k','K'],['cl','Cl']])inp[k]=num(id)/MW[k]/1000;
+ if(mode!=='dic-gas')inp.TA=num('ta')*1e-6;
+ if(mode!=='gas-ta')inp.DIC=num('dic')*1e-6;
+ if(mode!=='dic-ta')inp.pCO2=num('pco2');
+ if(inp.ionicStrengthMode==='conductance')inp.specificConductance=num('sc');
+ if(inp.ionicStrengthMode==='manual')inp.ionicStrength=num('ival')*1e-3;
+ return inp;
+}
+function calculate(e){if(e)e.preventDefault();$('calcError').hidden=true;
+ try{
+  const inp=readCalc(),r=Y.solve(inp);
+  $('calcOut').hidden=false;$('oPH').textContent=fmt(r.pH,3);
+  $('o2L').textContent=inp.mode==='dic-gas'?'Required TA · µeq/L':'DIC · µmol/L';
+  $('o2').textContent=fmt((inp.mode==='dic-gas'?r.TA:r.DIC)*1e6,0);$('o3').textContent=fmt(r.pCO2,0);
+  $('o4').textContent=r.omegaCalcite===null?'—':fmt(r.omegaCalcite,2);
+  $('oInfo').textContent=`I = ${fmt(r.ionicStrength*1e3,2)} mmol/L (${r.ionicStrengthSource}); γ(1+) = ${fmt(r.gamma.z1,4)}, γ(2+) = ${fmt(r.gamma.z2,4)}; free-ion pH = ${fmt(r.pHFree,3)}.`;
+  $('oWarn').textContent=r.warnings.join(' ');$('oWarn').hidden=!r.warnings.length;
+  const rows=Y.compare(inp),base=rows[0];
+  $('cmp').innerHTML=`<thead><tr><th>Configuration</th><th class="n">pH</th><th class="n">Δ vs Model X</th><th class="n">${inp.mode==='dic-gas'?'TA µeq/L':'DIC µmol/L'}</th></tr></thead><tbody>`+
+   rows.map(x=>`<tr><td>${esc(x.label)}</td><td class="n">${x.error?'—':fmt(x.pH,3)}</td><td class="n">${x.error||base.error?'—':sgn(x.pH-base.pH,3)}</td><td class="n">${x.error?esc(x.error):fmt((inp.mode==='dic-gas'?x.TA:x.DIC)*1e6,0)}</td></tr>`).join('')+'</tbody>';
+  const A=r.alkalinity,names={carbonate:'HCO₃⁻ + 2 CO₃²⁻',ionPairs:'Ca/Mg carbonate pairs',phosphate:'Phosphate',silicate:'Silicate (H₃SiO₄⁻)',ammonia:'Ammonia (NH₃)',organic:'Organic (DOC)',water:'OH⁻ − H⁺'};
+  $('alk').innerHTML='<tbody>'+Object.entries(names).map(([k,l])=>`<tr><td>${l}</td><td class="n">${fmt(A[k]*1e6,1)}</td></tr>`).join('')+`<tr><th>Total (µeq/L)</th><th class="n">${fmt(r.TA*1e6,1)}</th></tr></tbody>`;
+  const S=r.species,sp=[['CO₂*',S.CO2],['HCO₃⁻',S.HCO3],['CO₃²⁻ (free)',S.CO3],['CaCO₃°',S.CaCO3],['MgCO₃°',S.MgCO3],['CaHCO₃⁺',S.CaHCO3],['MgHCO₃⁺',S.MgHCO3],['Ca²⁺ (free)',S.Ca],['CaSO₄°',S.CaSO4]];
+  $('spc').innerHTML='<tbody>'+sp.map(([l,v])=>`<tr><td>${l}</td><td class="n">${fmt(v*1e6,v*1e6<10?2:1)}</td></tr>`).join('')+'<tr><td colspan="2"><small>µmol/L</small></td></tr></tbody>';
+ }catch(err){$('calcError').textContent=err.message;$('calcError').hidden=false;$('calcOut').hidden=true;}
+}
+function preset(id){
+ const ds=DATA.datasets.find(d=>d.id===id),S=ds.samples,mean=k=>S.reduce((a,s)=>a+(s[k]||0),0)/S.length;
+ const set=(fid,v,d)=>{$(fid).value=(+v).toFixed(d);};
+ $('mode').value='dic-ta';$('imode').value='ions';
+ set('ta',mean('TA')*1e6,0);set('dic',mean('DIC')*1e6,0);set('temp',mean('temperatureC'),1);
+ for(const [fid,k] of [['ca','Ca'],['mg','Mg'],['so4','SO4'],['na','Na'],['k','K'],['cl','Cl']])set(fid,mean(k)*MW[k]*1000,2);
+ set('si',mean('Si')*1e6,1);set('nh4',mean('NH4')*1e6,2);set('p',mean('totalP')*1e6,2);set('doc',mean('DOC'),2);
+ setMode();calculate();
+}
+$('form').addEventListener('submit',calculate);
+$('mode').addEventListener('change',setMode);$('imode').addEventListener('change',setMode);
+document.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>preset(b.dataset.preset)));
+
+renderSources();setMode();preset('eccc-erie');
+setTimeout(()=>{const t0=performance.now();RESULTS=computeAll();renderValidation();
+ $('status').textContent=`Computed with the Model Y engine in ${((performance.now()-t0)/1000).toFixed(1)} s.`;},30);
+</script></body></html>

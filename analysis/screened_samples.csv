@@ -1,0 +1,84 @@
+lake,source,date,site,depth_m,status,T_model_C,TA_ueq,DIC_umol,pH_meas,pH_pred,pH_resid,DIC_from_pH_TA,DIC_meas_minus_calc,SC_uScm,I_mM,I_tier,DOC_mgL,n_reps
+Erie,Eveleth-Gabor 2022,2022-06-8,P,0.5,June: DIC not measured (paper: calculated),19.7546,1796.6657,,8.0981,,,1816.1176,,240.0808,3.8413,SC,2.234,
+Erie,Eveleth-Gabor 2022,2022-06-8,P,8.5,June: DIC not measured (paper: calculated),19.7442,1782.9908,,8.0264,,,1809.849,,240.1273,3.842,SC,2.713,
+Erie,Eveleth-Gabor 2022,2022-06-8,A,0.5,June: DIC not measured (paper: calculated),21.4046,2690.8393,,8.08,,,2717.9541,,442.1357,7.0742,SC,7.27,
+Erie,Eveleth-Gabor 2022,2022-06-8,A,2.0,June: DIC not measured (paper: calculated),21.3966,2698.8706,,8.0143,,,2736.5806,,444.2667,7.1083,SC,7.856,
+Erie,Eveleth-Gabor 2022,2022-06-8,B,0.5,June: DIC not measured (paper: calculated),21.417,2632.5798,,8.71,,,2566.5586,,421.1,6.7376,SC,6.265,
+Erie,Eveleth-Gabor 2022,2022-06-8,C,0.5,June: DIC not measured (paper: calculated),21.1113,2483.4279,,8.7563,,,2414.1085,,374.2,5.9872,SC,4.794,
+Erie,Eveleth-Gabor 2022,2022-06-8,D,0.5,June: DIC not measured (paper: calculated),20.8745,2095.0391,,8.5069,,,2071.3962,,300.9387,4.815,SC,5.664,
+Erie,Eveleth-Gabor 2022,2022-06-8,E,0.5,June: DIC not measured (paper: calculated),20.6438,1984.9046,,8.1708,,,1997.4737,,279.5475,4.4728,SC,2.562,
+Erie,Eveleth-Gabor 2022,2022-06-8,E,5.0,June: DIC not measured (paper: calculated),20.4604,1977.7802,,8.11,,,1996.9732,,279.7643,4.4762,SC,2.798,
+Erie,Eveleth-Gabor 2022,2022-06-8,H,0.5,June: DIC not measured (paper: calculated),20.3989,1918.385,,8.2182,,,1926.0928,,266.5321,4.2645,SC,2.236,
+Erie,Eveleth-Gabor 2022,2022-06-8,J,0.5,June: DIC not measured (paper: calculated),20.0724,1869.7063,,8.213,,,1877.9962,,260.41,4.1666,SC,2.2,
+Erie,Eveleth-Gabor 2022,2022-06-8,K,0.5,June: DIC not measured (paper: calculated),20.136,1912.6037,,8.27,,,1915.4173,,266.8,4.2688,SC,2.233,
+Erie,Eveleth-Gabor 2022,2022-06-8,K,8.0,June: DIC not measured (paper: calculated),19.7771,1937.3957,,8.1255,,,1955.2439,,267.6955,4.2831,SC,2.391,
+Erie,Eveleth-Gabor 2022,2022-06-8,L,0.5,June: DIC not measured (paper: calculated),19.992,1898.4637,,8.25,,,1903.3585,,259.5,4.152,SC,2.73,
+Erie,Eveleth-Gabor 2022,2022-08-2,A,0.5,August: measured triple,24.762,1682.6552,1404.1295,9.41,9.5529,0.1429,1465.9727,-61.8432,293.54,4.6966,SC,7.065,
+Erie,Eveleth-Gabor 2022,2022-08-2,A,3.0,August: measured triple,24.442,1679.8869,1357.6721,9.32,9.6466,0.3266,1498.238,-140.5659,297.07,4.7531,SC,7.223,
+Erie,Eveleth-Gabor 2022,2022-08-2,B,0.5,August: measured triple,24.809,2186.8372,1887.4365,9.24,9.4479,0.2079,1984.0506,-96.6141,373.07,5.9691,SC,7.23,
+Erie,Eveleth-Gabor 2022,2022-08-2,C,0.5,August: measured triple,25.008,1734.8296,1440.0133,9.3,9.567,0.267,1552.5199,-112.5066,298.18,4.7709,SC,6.654,
+Erie,Eveleth-Gabor 2022,2022-08-2,D,0.5,August: measured triple,24.824,1802.9494,1505.4533,9.19,9.5544,0.3644,1651.8773,-146.424,297.01,4.7522,SC,6.148,
+Erie,Eveleth-Gabor 2022,2022-08-2,E,0.5,August: measured triple,24.985,1886.3726,1681.0424,8.96,9.3267,0.3667,1790.7177,-109.6754,272.3,4.3568,SC,4.499,
+Erie,Eveleth-Gabor 2022,2022-08-2,E,5.0,August: measured triple,24.561,1875.5623,1692.2821,8.93,9.275,0.345,1787.6114,-95.3293,276.1,4.4176,SC,4.274,
+Erie,Eveleth-Gabor 2022,2022-08-2,F,0.5,August: measured triple,25.041,1715.7353,1591.7909,8.73,9.1237,0.3937,1666.9416,-75.1507,225.4,3.6064,SC,2.801,
+Erie,Eveleth-Gabor 2022,2022-08-2,F,7.0,August: measured triple,24.592,1723.7224,1586.2959,8.67,9.1757,0.5057,1683.0185,-96.7226,230.7,3.6912,SC,2.437,
+Erie,Eveleth-Gabor 2022,2022-08-2,G,0.5,August: measured triple,24.793,1690.8772,1594.0388,8.65,9.0186,0.3686,1653.1268,-59.088,223.2,3.5712,SC,2.544,
+Erie,Eveleth-Gabor 2022,2022-08-2,H,0.5,August: measured triple,24.913,1693.223,1587.628,8.62,9.0565,0.4365,1658.8013,-71.1733,220.5,3.528,SC,2.551,
+Erie,Eveleth-Gabor 2022,2022-08-2,I,0.5,August: measured triple,25.153,1689.3738,1597.5356,8.63,8.9905,0.3605,1653.4781,-55.9425,227.1,3.6336,SC,2.472,
+Erie,Eveleth-Gabor 2022,2022-08-2,J,0.5,August: measured triple,25.117,1679.4416,1605.445,8.6,8.8997,0.2997,1647.1596,-41.7146,226.6,3.6256,SC,2.257,
+Erie,Eveleth-Gabor 2022,2022-08-2,J,8.0,August: measured triple,24.649,1877.5607,1601.1989,8.52,9.5025,0.9825,1851.7991,-250.6002,226.6,3.6256,SC,2.358,
+Erie,Eveleth-Gabor 2022,2022-08-2,K,0.5,August: measured triple,25.354,1869.3016,1572.6417,8.56,9.5368,0.9768,1838.2756,-265.6339,229.4,3.6704,SC,2.141,
+Erie,Eveleth-Gabor 2022,2022-08-2,K,8.5,August: measured triple,24.672,1784.1795,1624.5941,8.47,9.2332,0.7632,1764.5941,-139.9999,231.0,3.696,SC,2.317,
+Erie,Eveleth-Gabor 2022,2022-08-2,R,0.5,August: measured triple,25.754,2072.1292,1858.3798,8.47,9.2952,0.8252,2048.1467,-189.7668,266.9,4.2704,SC,2.709,
+Erie,Eveleth-Gabor 2022,2022-08-2,L,0.5,August: measured triple,25.362,1872.2353,1639.4971,8.5,9.3999,0.8999,1848.007,-208.5098,223.9,3.5824,SC,2.188,
+Erie,Eveleth-Gabor 2022,2022-08-2,L,8.5,August: measured triple,24.68,1862.8396,1625.1769,8.46,9.422,0.962,1843.6548,-218.4779,224.1,3.5856,SC,2.13,
+Erie,Eveleth-Gabor 2022,2022-08-2,N,0.5,August: measured triple,25.462,1863.1845,1639.9134,8.51,9.3785,0.8685,1837.8405,-197.9271,225.0,3.6,SC,2.253,
+Erie,Eveleth-Gabor 2022,2022-08-2,P,0.5,August: measured triple,25.494,1882.5963,1676.5465,8.48,9.3295,0.8495,1860.1821,-183.6356,231.3,3.7008,SC,2.233,
+Erie,Eveleth-Gabor 2022,2022-08-2,P,9.0,August: measured triple,24.737,1805.1067,1674.5483,8.43,9.129,0.699,1789.2409,-114.6925,233.6,3.7376,SC,2.267,
+Erie,Eveleth-Gabor 2022,2022-08-2,Q,0.5,August: measured triple,25.854,2013.8348,1812.1722,8.57,9.2792,0.7092,1978.3868,-166.2147,254.5,4.072,SC,2.664,
+Erie,Eveleth-Gabor 2022,2022-08-2,R,5.5,August: measured triple,24.779,2005.2606,1913.2462,8.29,8.9222,0.6322,2002.3006,-89.0544,267.5,4.28,SC,2.9,
+Erie,Eveleth-Gabor 2022,2022-10-27,A,0.5,October: pH derived (paper) - circular,10.922,1962.4104,1979.1025,8.7771,8.197,-0.5801,1919.294,59.8085,315.7,5.0512,SC,4.879,
+Erie,Eveleth-Gabor 2022,2022-10-27,B,0.5,October: pH derived (paper) - circular,10.42,1923.8209,1961.9515,8.5085,8.0129,-0.4957,1911.7126,50.2389,288.3,4.6128,SC,4.465,
+Erie,Eveleth-Gabor 2022,2022-10-27,C,0.5,October: pH derived (paper) - circular,10.517,1949.0924,1939.2224,8.3365,8.4836,0.1471,1952.9818,-13.7594,279.6,4.4736,SC,3.868,
+Erie,Eveleth-Gabor 2022,2022-10-27,D,0.5,October: pH derived (paper) - circular,10.624,1904.2693,1915.2444,8.2945,8.2592,-0.0354,1911.912,3.3323,270.5,4.328,SC,3.396,
+Erie,Eveleth-Gabor 2022,2022-10-27,E,0.5,October: pH derived (paper) - circular,10.685,1828.4093,1889.5179,8.4227,7.8382,-0.5845,1824.4266,65.0913,259.2,4.1472,SC,2.855,
+Erie,Eveleth-Gabor 2022,2022-10-27,G,0.5,October: pH derived (paper) - circular,10.778,1851.9529,1864.7906,8.3323,8.235,-0.0973,1855.8951,8.8955,246.5,3.944,SC,2.182,
+Erie,Eveleth-Gabor 2022,2022-10-27,H,0.5,October: pH derived (paper) - circular,10.812,1846.2173,1821.5802,8.3323,8.6436,0.3113,1850.1183,-28.5381,245.9,3.9344,SC,2.501,
+Erie,Eveleth-Gabor 2022,2022-10-27,I,0.5,October: pH derived (paper) - circular,10.834,1997.4622,1844.3926,8.3994,9.3143,0.9148,1995.3687,-150.9761,242.9,3.8864,SC,2.277,
+Erie,Eveleth-Gabor 2022,2022-10-27,J,0.5,October: pH derived (paper) - circular,11.063,1833.1988,1787.6946,8.7141,8.8272,0.1131,1801.1435,-13.4489,246.3,3.9408,SC,2.148,
+Erie,Eveleth-Gabor 2022,2022-10-27,K,0.5,October: pH derived (paper) - circular,11.154,1780.2512,1788.5272,8.4917,8.2791,-0.2127,1770.2614,18.2657,233.8,3.7408,SC,1.768,
+Erie,Eveleth-Gabor 2022,2022-10-27,L,0.5,October: pH derived (paper) - circular,11.125,1797.5161,1798.2683,8.4162,8.3665,-0.0497,1793.993,4.2753,237.2,3.7952,SC,1.941,
+Erie,Eveleth-Gabor 2022,2022-10-27,N,0.5,October: pH derived (paper) - circular,11.078,1791.4408,1763.1338,8.454,8.6872,0.2332,1784.8002,-21.6664,227.8,3.6448,SC,2.173,
+Erie,Eveleth-Gabor 2022,2022-10-27,P,0.5,October: pH derived (paper) - circular,11.12,1771.9314,1787.8611,8.4246,8.1949,-0.2298,1767.8412,20.02,226.6,3.6256,SC,1.776,
+Erie,Eveleth-Gabor 2022,2022-10-27,P,9.0,October: pH derived (paper) - circular,10.852,1774.1776,1779.8685,8.5211,8.3114,-0.2097,1761.9576,17.9108,226.7,3.6272,SC,1.822,
+Erie,Eveleth-Gabor 2022,2022-10-27,Q,0.5,October: pH derived (paper) - circular,10.855,1811.6878,1817.5006,8.4876,8.3066,-0.181,1801.7242,15.7765,252.7,4.0432,SC,2.89,
+Erie,Eveleth-Gabor 2022,2022-10-27,R,0.5,October: pH derived (paper) - circular,11.335,1794.8385,1774.873,8.5001,8.5972,0.0971,1783.7279,-8.8549,237.9,3.8064,SC,2.872,
+Superior,Sandborn-Minor-Austin bottles,8/18/2021,"46.8142,-92.0502",1.0,incomplete: pH,24.4,,,8.083,,,,,,1.5,default,,TA0/DIC0/pH1
+Superior,Sandborn-Minor-Austin bottles,10/9/2021,"46.7907,-92.8842",2.0,incomplete: TA+DIC,,839.9,823.7212,,,,,,98.3455,1.5735,SC (from raw CTD cond.),,TA8/DIC5/pH0
+Superior,Sandborn-Minor-Austin bottles,10/9/2021,"46.8874,-91.8906",2.0,incomplete: TA+DIC,,827.8,831.8135,,,,,,97.061,1.553,SC (from raw CTD cond.),,TA4/DIC6/pH0
+Superior,Sandborn-Minor-Austin bottles,6/8/2022,"47.4314,-89.6832",2.0,incomplete: pH,21.5,,,7.7248,,,,,98.1686,1.5707,SC (from raw CTD cond.),,TA0/DIC0/pH1
+Superior,Sandborn-Minor-Austin bottles,6/8/2022,"47.4314,-89.6832",178.0,incomplete: DIC+pH,22.2,,857.84,7.643,,,,,,1.5,default,,TA0/DIC1/pH1
+Superior,Sandborn-Minor-Austin bottles,6/8/2022,"47.4314,-89.6832",1.0,measured triple (same depth),22.3,845.56,854.87,7.7174,8.081,0.3636,878.793,-23.923,97.5465,1.5607,SC (from raw CTD cond.),,TA1/DIC1/pH1
+Superior,Sandborn-Minor-Austin bottles,6/8/2022,"47.4423,-89.6621",2.07,measured triple (same depth),21.4,859.29,843.39,7.7352,8.6204,0.8852,891.9621,-48.5721,97.8067,1.5649,SC (from raw CTD cond.),,TA1/DIC1/pH1
+Superior,Sandborn-Minor-Austin bottles,6/8/2022,"47.4423,-89.6621",,incomplete: DIC+pH,20.5,,853.59,7.6818,,,,,,1.5,default,,TA0/DIC1/pH1
+Superior,Sandborn-Minor-Austin bottles,6/8/2022,"47.4423,-89.6621",1.0,incomplete: TA+pH,21.6,846.9,,7.7317,,,,,97.8232,1.5652,SC (from raw CTD cond.),,TA1/DIC0/pH1
+Superior,Sandborn-Minor-Austin bottles,6/8/2022,"47.3173,-89.809",2.0,incomplete: TA+pH,22.5,857.61,,7.7245,,,,,,1.5,default,,TA1/DIC0/pH1
+Superior,Sandborn-Minor-Austin bottles,6/8/2022,"47.3173,-89.809",194.0,incomplete: DIC+pH,22.3,,873.99,7.714,,,,,,1.5,default,,TA0/DIC1/pH1
+Superior,Sandborn-Minor-Austin bottles,6/8/2022,"47.3173,-89.809",,incomplete: DIC+pH,22.3,,872.29,7.7263,,,,,,1.5,default,,TA0/DIC1/pH1
+Superior,Sandborn-Minor-Austin bottles,6/9/2022,"47.8635,-91.926",53.9,incomplete: DIC+pH,22.4,,877.38,7.7448,,,,,98.9806,1.5837,SC (from raw CTD cond.),,TA0/DIC1/pH1
+Superior,Sandborn-Minor-Austin bottles,10/25/2022,"46.814,-90.1707",50.0,incomplete: pH,19.1,,,7.628,,,,,99.2299,1.5877,SC (from raw CTD cond.),,TA0/DIC0/pH2
+Superior,Sandborn-Minor-Austin bottles,10/25/2022,"46.814,-90.1707",2.0,incomplete: pH,19.0,,,8.055,,,,,98.2513,1.572,SC (from raw CTD cond.),,TA0/DIC0/pH2
+Superior,Sandborn-Minor-Austin bottles,10/25/2022,"46.7552,-90.3877",7.5,incomplete: pH,19.2,,,8.083,,,,,103.6845,1.659,SC (from raw CTD cond.),,TA0/DIC0/pH2
+Superior,Sandborn-Minor-Austin bottles,10/3/2022,"46.8086,-91.0201",2.0,incomplete: TA,,855.6733,,,,,,,98.6951,1.5791,SC (from raw CTD cond.),,TA2/DIC0/pH0
+Superior,Sandborn-Minor-Austin bottles,10/3/2022,"46.8211,-91.9832",2.0,incomplete: TA,,856.8,,,,,,,,1.5,default,,TA1/DIC0/pH0
+Superior,Sandborn-Minor-Austin bottles,10/25/2022,"46.7552,-90.3877",1.1,incomplete: pH,19.3,,,8.1,,,,,103.3879,1.6542,SC (from raw CTD cond.),,TA0/DIC0/pH2
+Superior,Sandborn-Minor-Austin bottles,10/25/2022,"46.7000,-90.1513",9.0,incomplete: pH,19.9,,,8.083,,,,,110.6075,1.7697,SC (from raw CTD cond.),,TA0/DIC0/pH1
+Superior,Sandborn-Minor-Austin bottles,10/25/2022,"46.7000,-90.1513",2.0,incomplete: pH,19.9,,,8.081,,,,,110.6329,1.7701,SC (from raw CTD cond.),,TA0/DIC0/pH1
+Superior,Sandborn-Minor-Austin bottles,5/31/2023,"46.8195,-91.3231",12.0,incomplete: DIC+pH,19.9,,879.18,7.878,,,,,,1.5,default,,TA0/DIC2/pH2
+Superior,Sandborn-Minor-Austin bottles,5/31/2023,"46.8195,-91.3231",2.0,incomplete: TA+DIC,,841.9,875.73,,,,,,,1.5,default,,TA1/DIC2/pH0
+Superior,Sandborn-Minor-Austin bottles,5/31/2023,"46.8194,-91.8236",12.0,incomplete: DIC+pH,20.1,,867.755,7.885,,,,,,1.5,default,,TA0/DIC2/pH2
+Superior,Sandborn-Minor-Austin bottles,5/31/2023,"46.8194,-91.8236",2.0,incomplete: TA+DIC,,828.65,872.065,,,,,,,1.5,default,,TA1/DIC2/pH0
+Superior,Sandborn-Minor-Austin bottles,5/31/2023,"46.8658,-91.9208",2.0,measured triple (same depth),19.5,854.6,874.87,7.877,7.9097,0.0327,877.0498,-2.1798,,1.5,default,,TA1/DIC2/pH2
+Superior,Sandborn-Minor-Austin bottles,6/8/2022,"47.3173,-89.809",,station-paired (different depths),22.5,857.61,873.14,7.7245,7.9678,0.2433,890.6129,-17.4729,,1.5,default,,
+Superior,Sandborn-Minor-Austin bottles,5/31/2023,"46.8195,-91.3231",,station-paired (different depths),19.9,841.9,877.455,7.878,7.7052,-0.1728,863.7664,13.6886,,1.5,default,,
+Superior,Sandborn-Minor-Austin bottles,5/31/2023,"46.8194,-91.8236",,station-paired (different depths),20.1,828.65,869.91,7.885,7.6401,-0.2449,849.6187,20.2913,,1.5,default,,
