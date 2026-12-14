@@ -4,7 +4,7 @@ A carbonate–phosphate equilibrium model for lake water, validated against 73 i
 
 **Authors:** Haocheng Xu and Will Frohling (undergraduate student, Washington University in St. Louis)
 
-**Live demo:** https://xuhc0228.github.io/lake-carbonate-ph-model/ (after enabling GitHub Pages)
+**Live demo:** https://xuhc0228.github.io/lake-carbonate-ph-model/ 
 
 ## Research question
 
